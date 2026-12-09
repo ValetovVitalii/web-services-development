@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Профиль</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main style="max-width:520px;margin:40px auto;padding:0 16px;">
+    <h1>Профиль</h1>
+    <div id="info">Жүктелуде...</div>
+    <p>
+      <button id="logout" hidden>Шығу</button>
+      <a href="/">Басты бет</a>
+    </p>
+  </main>
+  <script>
+    const info = document.getElementById('info');
+    const logout = document.getElementById('logout');
+    logout.addEventListener('click', () => {
+      localStorage.removeItem('token');
+      location.href = '/login';
+    });
+
+    (async () => {
+      const token = localStorage.getItem('token');
+      if (!token) {
+        info.innerHTML = 'Алдымен <a href="/login">кіріңіз</a>.';
+        return;
+      }
+      const res = await fetch('/api/profile', {
+        headers: { Authorization: 'Bearer ' + token }
+      });
+      const data = await res.json();
+      if (res.status !== 200) {
+        localStorage.removeItem('token');
+        info.innerHTML = data.error + '. <a href="/login">Қайта кіріңіз</a>.';
+        return;
+      }
+      const u = data.user;
+      info.innerHTML =
+        '<p><b>Аты-жөні:</b> ' + u.name + '</p>' +
+        '<p><b>Email:</b> ' + u.email + '</p>' +
+        '<p><b>Рөлі:</b> ' + u.role + '</p>' +
+        '<p><b>Тіркелген күні:</b> ' + u.created_at + '</p>';
+      logout.hidden = false;
+    })();
+  </script>
+</body>
+</html>

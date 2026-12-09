@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Пайдаланушылар тізімі</title>
+    <meta charset="utf-8" />
+</head>
+<body>
+    <h1>Пайдаланушылар тізімі</h1>
+    <p><a href="/create">Жаңа пайдаланушы қосу</a></p>
+    <table border="1" cellpadding="5">
+        <tr><th>Аты (Name)</th><th>Жасы (Age)</th><th>Әрекет</th></tr>
+        {{#each users}}
+            <tr>
+                <td>{{this.name}}</td>
+                <td>{{this.age}}</td>
+                <td>
+                    <a href="/edit/{{this.id}}">Өңдеу (Edit)</a> | 
+                    <form action="/delete/{{this.id}}" method="POST" style="display:inline;">
+                        <input type="submit" value="Өшіру (Delete)" />
+                    </form>
+                </td>
+            </tr>
+        {{/each}}
+    </table>
+</body>
+</html>

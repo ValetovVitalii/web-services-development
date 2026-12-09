@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Пайдаланушыны өңдеу</title>
+    <meta charset="utf-8" />
+    <style>.field{width:180px;}</style>
+</head>
+<body>
+    <h1>Пайдаланушыны өңдеу</h1>
+    <form action="/edit" method="POST">
+        <!-- Пайдаланушының ID-ін жасырын жібереміз -->
+        <input type="hidden" name="id" value="{{user.id}}" />
+        <label>Аты:</label><br>
+        <input name="name" value="{{user.name}}" class="field" required /><br><br>
+        <label>Жасы:</label><br>
+        <input name="age" type="number" min="1" max="110" value="{{user.age}}" class="field" required /><br><br>
+        <input type="submit" value="Жаңарту" />
+    </form>
+    <br>
+    <a href="/">Тізімге қайту</a>
+</body>
+</html>

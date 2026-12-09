@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Пайдаланушылар тізімі</title>
+    <meta charset="utf-8" />
+    <style>
+        table { border-collapse: collapse; width: 60%; margin-top: 15px; }
+        th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+        th { background-color: #f2f2f2; }
+        a { text-decoration: none; color: blue; }
+        .btn-del { color: red; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <h1>Пайдаланушылар тізімі</h1>
+    <p><a href="/create">➕ Жаңа пайдаланушы қосу</a></p>
+    <table>
+        <tr><th>ID</th><th>Аты (Name)</th><th>Жасы (Age)</th><th>Әрекеттер</th></tr>
+        {{#each users}}
+            <tr>
+                <td>{{this.id}}</td>
+                <td>{{this.name}}</td>
+                <td>{{this.age}}</td>
+                <td>
+                    <a href="/edit/{{this.id}}">Өңдеу ✏️</a> |
+                    <form action="/delete/{{this.id}}" method="POST" style="display:inline;">
+                        <input type="submit" value="Жою ❌" class="btn-del" />
+                    </form>
+                </td>
+            </tr>
+        {{/each}}
+    </table>
+</body>
+</html>

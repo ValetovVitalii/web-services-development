@@ -1,0 +1,9 @@
+node_modules/
+.env
+*.db
+*.db-*
+*.sqlite
+*.sqlite3
+*.bak
+*.log
+token.txt

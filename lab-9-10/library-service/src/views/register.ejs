@@ -1,0 +1,49 @@
+
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Тіркелу</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main style="max-width:420px;margin:40px auto;padding:0 16px;">
+    <h1>Тіркелу</h1>
+    <form id="form">
+      <p><label>Аты-жөні<br><input type="text" id="name" required style="width:100%"></label></p>
+      <p><label>Email<br><input type="email" id="email" required style="width:100%"></label></p>
+      <p><label>Пароль (кемінде 6 таңба)<br><input type="password" id="password" required style="width:100%"></label></p>
+      <button type="submit">Тіркелу</button>
+    </form>
+    <p id="msg"></p>
+    <p><a href="/login">Тіркелгіңіз бар ма? Кіру</a> | <a href="/">Басты бет</a></p>
+  </main>
+  <script>
+    const msg = document.getElementById('msg');
+    document.getElementById('form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      msg.textContent = '';
+      const res = await fetch('/api/register', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: document.getElementById('name').value,
+          email: document.getElementById('email').value,
+          password: document.getElementById('password').value
+        })
+      });
+      const data = await res.json();
+      if (res.status === 201) {
+        msg.style.color = 'green';
+        msg.textContent = 'Тіркелу сәтті. Кіру бетіне өтіп жатырмыз...';
+        setTimeout(() => (location.href = '/login'), 1000);
+      } else {
+        msg.style.color = 'red';
+        const d = (data.details || []).map((x) => x.message).join('; ');
+        msg.textContent = data.error + (d ? ': ' + d : '');
+      }
+    });
+  </script>
+</body>
+</html>
