@@ -1,11 +1,11 @@
-# Library Service API (СӨЖ №2)
+﻿# Library Service API (СӨЖ №2)
 
 > Бұл жоба [`web-services-development`](../README.md) репозиторийінің `srs-2` қалтасында орналасқан. Барлық командалар осы қалтадан орындалады.
 
 Кітапхана ақпараттық жүйесінің қауіпсіз REST API веб-қызметі. Бұл жоба СӨЖ №1 жобасының жалғасы: аутентификация (JWT), рөлдерге негізделген қолжетімділік (RBAC), сыртқы API интеграциясы (Open Library), Swagger құжаттамасы, Postman тестілері және Render-ге жариялау қосылған.
 
-- **Жарияланған қызмет:** https://library-service-api.onrender.com
-- **Swagger құжаттамасы:** https://library-service-api.onrender.com/api-docs
+- **Жарияланған қызмет:** https://web-services-development.onrender.com
+- **Swagger құжаттамасы:** https://web-services-development.onrender.com/api-docs
 - **Postman Collection:** [`postman/library-service.postman_collection.json`](postman/library-service.postman_collection.json)
 
 > URL Render-де берілген нақты мекенжайға сәйкес болуы керек.

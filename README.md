@@ -1,4 +1,4 @@
-# Веб-сервистерді әзірлеу: жұмыстар жинағы
+﻿# Веб-сервистерді әзірлеу: жұмыстар жинағы
 
 "Веб-сервистерді әзірлеу" пәні бойынша орындалған жұмыстар. Әр жұмыс өз қалтасында тұрады және бір-біріне тәуелді емес.
 
@@ -13,8 +13,8 @@
 ## СӨЖ №2 (негізгі жоба)
 
 - Толық сипаттама, орнату және тестілеу нұсқаулығы: [`srs-2/README.md`](srs-2/README.md)
-- Жарияланған қызмет: https://library-service-api.onrender.com
-- Swagger: https://library-service-api.onrender.com/api-docs
+- Жарияланған қызмет: https://web-services-development.onrender.com
+- Swagger: https://web-services-development.onrender.com/api-docs
 - Postman коллекциясы: [`srs-2/postman`](srs-2/postman)
 
 ## Жалпы іске қосу
